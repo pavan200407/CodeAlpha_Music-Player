@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>VibePlay Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section id="auth" class="auth">
+        <div class="auth-brand">
+            <div class="big-note">♫</div>
+            <h1>Vibe<span>Play</span></h1>
+            <p>Your music. Your mood.</p>
+        </div>
+        <div class="auth-box">
+            <div class="tabs"><button id="loginTab" class="active">Log in</button><button id="signupTab">Create
+                    account</button></div>
+            <form id="loginForm">
+                <h2>Welcome back</h2><label>Email<input id="loginEmail" type="email" required
+                        placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password"
+                        required></label><button class="primary">Log in</button>
+                <p id="loginMsg" class="message"></p><small>New here? <a href="#" id="toSignup">Create an
+                        account</a></small>
+            </form>
+            <form id="signupForm" class="hide">
+                <h2>Create your account</h2><label>Your name<input id="name" required
+                        placeholder="Your name"></label><label>Email<input id="email" type="email" required
+                        placeholder="you@example.com"></label><label>Password<input id="password" type="password"
+                        minlength="6" required></label><label>Confirm password<input id="confirm" type="password"
+                        minlength="6" required></label><button class="primary">Create account</button>
+                <p id="signupMsg" class="message"></p><small>Already registered? <a href="#" id="toLogin">Log
+                        in</a></small>
+            </form>
+            <p class="notice">Demo login: account information is stored in this browser only.</p>
+        </div>
+    </section>
+    <main id="app" class="app hide">
+        <aside id="sidebar">
+            <div class="logo">♫ Vibe<span>Play</span></div>
+            <p class="muted">YOUR SPACE</p>
+            <button class="nav active" data-view="all">▣ &nbsp; My Player</button><button class="nav"
+                data-view="favorites">♡ &nbsp; Favorites <b id="favCount">0</b></button><button class="nav"
+                data-view="all">☷ &nbsp; Playlist</button><button class="nav" data-view="albums">▤ &nbsp; Albums <b
+                    id="albumCount">0</b></button><button class="nav create-album-nav" id="createAlbumNav">＋ Create
+                album</button>
+            <div class="side-user">
+                <div class="avatar" id="avatar">V</div>
+                <div><b id="userName">Listener</b><small id="userEmail"></small></div><button id="sideLogout"
+                    title="Log out">↗</button>
+            </div>
+        </aside>
+        <section class="main">
+            <header>
+                <div>
+                    <p class="muted">YOUR PERSONAL SOUNDTRACK</p>
+                    <h1>Good music. <span>Good mood.</span></h1>
+                </div>
+                <div class="actions">
+                    <div class="theme-wrap"><button id="themeBtn" class="icon-btn">◐ Theme</button>
+                        <div id="themeMenu" class="theme-menu hide"><button data-theme="light">☀ Light
+                                theme</button><button data-theme="dark">☾ Dark theme</button></div>
+                    </div><label class="add" for="files">＋ Add songs</label><input id="files" type="file"
+                        accept="audio/*" multiple hidden><button id="logout" class="icon-btn">Log out</button>
+                </div>
+            </header>
+            <section class="hero">
+                <div><span class="pill">MADE FOR YOUR MOMENTS</span>
+                    <h2>Find your<br>own rhythm.</h2>
+                    <p>Add your favourite audio files and enjoy your own playlist.</p><label class="light-add"
+                        for="files">＋ Add music</label>
+                </div>
+                <div class="vinyl">♫</div>
+            </section>
+            <section class="layout">
+                <div>
+                    <div class="list-head">
+                        <div>
+                            <p class="muted" id="listLabel">YOUR COLLECTION</p>
+                            <h2 id="listTitle">My playlist <small id="count">(0)</small></h2>
+                        </div>
+                        <div class="list-actions"><button id="createAlbum" class="link">＋ Create album</button><button
+                                id="clear" class="link">Clear all</button></div>
+                    </div>
+                    <div id="albumPanel" class="album-panel hide">
+                        <div class="album-panel-head">
+                            <div>
+                                <h3>Your albums</h3>
+                                <p>Create collections and add songs to them.</p>
+                            </div><button id="closeAlbums" class="link">Close</button>
+                        </div>
+                        <div id="albums" class="albums-grid"></div>
+                        <div id="noAlbums" class="empty album-empty">No albums yet. Create your first album.</div>
+                    </div>
+                    <div id="empty" class="empty">
+                        <div>♫</div>
+                        <h3>Your playlist is waiting</h3>
+                        <p>Add MP3, WAV, or other audio files from your device.</p><label for="files" class="add">Choose
+                            audio files</label>
+                    </div>
+                    <div id="tracks"></div>
+                </div>
+                <aside class="player">
+                    <p class="muted">PLAYER</p>
+                    <h2>Now playing</h2>
+                    <div class="art">♫</div>
+                    <h3 id="songTitle">No song selected</h3>
+                    <p id="artist">Add music to begin</p>
+                    <div class="times"><span id="elapsed">0:00</span><span id="total">0:00</span></div><input id="seek"
+                        type="range" min="0" max="100" value="0">
+                    <div class="controls"><button id="prev">|◀</button><button id="play" class="play">▶</button><button
+                            id="next">▶|</button></div>
+                    <div class="volume">🔈 <input id="vol" type="range" min="0" max="1" step=".01" value=".75"> 🔊</div>
+                    <label class="autoplay"><input id="autoplay" type="checkbox" checked> Autoplay next
+                        song</label><button id="currentFav" class="current-fav" disabled>♡ Add to favorites</button>
+                </aside>
+            </section>
+            <footer>Made for music lovers ♥</footer>
+        </section>
+        <div id="albumDialog" class="dialog-backdrop hide">
+            <form id="albumForm" class="album-dialog"><button type="button" id="closeAlbumDialog"
+                    class="dialog-close">×</button>
+                <p class="muted">YOUR COLLECTION</p>
+                <h2>Create a new album</h2><label>Album name<input id="albumName" maxlength="40" required
+                        placeholder="e.g. My chill playlist"></label><label>Description (optional)<input
+                        id="albumDescription" maxlength="100" placeholder="A few words about this album"></label><button
+                    class="primary">Create album</button>
+                <p id="albumMsg" class="message"></p>
+            </form>
+        </div>
+    </main><audio id="audio"></audio>
+    <script src="script.js"></script>
+</body>
+
+</html>
